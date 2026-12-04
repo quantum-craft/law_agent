@@ -35,6 +35,10 @@ def main() -> None:
         "審閱時看三件事: (1) 這組條文是不是真的要一起讀; (2) 應用情境的描述對不對、有沒有漏掉常見問法; "
         "(3) 「引用到但不在樹裡」的條文要不要補進來. 審完把 `data/forest.json` 裡該棵樹的 `reviewed` 改成 `true`.",
         "",
+        "每棵樹分三塊. 預設設定 (`FOREST_EMBED=scenario`) 下, 只有第一塊的文字會向量化; "
+        "條文和罰則是命中之後才帶回給模型的. 罰則不寫在 `forest.json` 裡, 是查詢時由程式依引用圖算出來的. "
+        "設定 `FOREST_EMBED=full` 時, 第二塊也會一起向量化.",
+        "",
     ]
     for n, t in enumerate(forest.trees, start=1):
         members = sorted(t.members, key=order.index)
@@ -49,16 +53,23 @@ def main() -> None:
             "",
             f"`{t.id}` · {'已審閱' if t.reviewed else '待審閱'}",
             "",
+            "### 進入向量比對的文字（預設設定）",
+            "",
+            f"**標題**：{t.title}",
+            "",
             f"**應用情境**：{t.scenario}",
             "",
             "**典型問法**：" + " / ".join(t.questions),
             "",
-            "**條文**：",
+            "### 命中後才帶回給模型的內容",
+            "",
+            "**條文**（完整全文）：",
             "",
         ]
         lines += [f"- {'★ ' if m in t.root else ''}{articles[m].citation}：{first_sentence(articles[m].text)}" for m in members]
-        lines += ["", "**自動附上的罰則**：" + ("、".join(articles[p].citation for p in penalties) or "無")]
-        lines += ["", "**引用到但不在樹裡**：" + ("、".join(articles[o].citation for o in outside) or "無"), ""]
+        lines += ["", "**自動附上的罰則**（只節錄相關的項款）：" + ("、".join(articles[p].citation for p in penalties) or "無")]
+        lines += ["", "### 審閱線索（不進索引，也不給模型）", ""]
+        lines += ["**引用到但不在樹裡**：" + ("、".join(articles[o].citation for o in outside) or "無"), ""]
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(lines), encoding="utf-8")
