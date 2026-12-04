@@ -19,7 +19,7 @@
 引用圖
    │  LLM 依引用關係與主題提出分組，並為每棵樹寫「應用情境」→ 人工審閱
    ▼
-data/forest.json  (32 棵樹)
+data/forest.json  (33 棵樹)
    │  rag/index.py        向量化的是每棵樹的標題、應用情境、典型問法
    ▼
 Chroma
