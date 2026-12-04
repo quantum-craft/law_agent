@@ -1,0 +1,35 @@
+[project]
+name = "law-agent"
+version = "0.1.0"
+description = "勞動基準法問答 agent: LangGraph + RAG, 以 dependency forest 切段."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.0",
+    "langchain>=0.3.26",
+    "langchain-anthropic>=0.3.12",
+    "langchain-chroma>=0.2.4",
+    "langchain-ollama>=1.0",
+    "langchain-openai>=0.3.14",
+    "langgraph>=0.3.34",
+    "langgraph-cli[inmem]>=0.2.5",
+    "langgraph-gen>=0.0.6",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "typing-extensions>=4.13.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent*", "rag*", "evaluation*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

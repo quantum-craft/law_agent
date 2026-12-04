@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+
+.env
+.langgraph_api
+
+# Virtual environments
+.venv
+.DS_Store
+
+# 向量索引: 由 `uv run python -m rag.index` 或第一次查詢時建立
+data/chroma/
+
+.vscode/
