@@ -13,7 +13,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
-from rag.forest import Forest, Tree, validate
+from rag.forest import Forest, Tree, derive_parents, validate
 from rag.laws import DATA_DIR, in_force, load_laws
 from rag.references import PENALTY_CHAPTER, extract_edges
 
@@ -113,6 +113,8 @@ def propose(model, articles, edges) -> Forest:
             members=penalty_ids,
         )
     )
+    for tree in trees:
+        tree.parents = derive_parents(tree, articles, edges)
     return Forest(meta={"status": "LLM 提出的初稿, 未經審閱"}, trees=trees)
 
 

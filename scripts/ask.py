@@ -32,8 +32,8 @@ def main() -> None:
             for call in m.tool_calls:
                 print(f"→ 呼叫 {call['name']}: {call['args']}")
         elif isinstance(m, ToolMessage):
-            titles = [line for line in m.content.splitlines() if line.startswith(("【", "《"))]
-            print(f"← {m.name} 回傳 {len(m.content)} 字: {' '.join(titles[:6])}")
+            titles = [line for line in m.content.splitlines() if line.startswith("【")]
+            print(f"← {m.name} 回傳 {len(m.content)} 字: {' '.join(titles) or m.content[:40]}")
 
     print(f"\n{result['messages'][-1].content}\n")
     print(f"({time.perf_counter() - start:.1f} 秒)")

@@ -27,6 +27,13 @@ class Article:
         return f"《{self.law}》第{main}條" + (f"之{sub}" if sub else "")
 
     @property
+    def short_citation(self) -> str:
+        """標示關係時用的簡稱, 例如「勞基法第38條」「施行細則第24條之1」."""
+
+        main, _, sub = self.no.partition("-")
+        return ("勞基法" if self.short == "法" else "施行細則") + f"第{main}條" + (f"之{sub}" if sub else "")
+
+    @property
     def text(self) -> str:
         """條文全文. 多項時以 1 2 3 標示項次, 款與目縮排."""
 

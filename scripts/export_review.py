@@ -8,7 +8,7 @@
 
 from pathlib import Path
 
-from rag.forest import load_forest, tree_article_ids, validate
+from rag.forest import children_of, load_forest, relation_label, tree_article_ids, validate
 from rag.laws import load_laws
 from rag.references import extract_edges
 
@@ -32,7 +32,8 @@ def main() -> None:
         f"共 {report['trees']} 棵樹, 涵蓋現行條文 {report['covered']} / {report['articles_in_force']} 條. "
         f"尚未審閱: {len(report['unreviewed'])} 棵.",
         "",
-        "審閱時看三件事: (1) 這組條文是不是真的要一起讀; (2) 應用情境的描述對不對、有沒有漏掉常見問法; "
+        "審閱時看四件事: (0) 樹的形狀對不對, 每條是不是掛在該掛的那一條下面 (標「相關」的是人工指定, 條文裡沒有寫條號); "
+        "(1) 這組條文是不是真的要一起讀; (2) 應用情境的描述對不對、有沒有漏掉常見問法; "
         "(3) 「引用到但不在樹裡」的條文要不要補進來. 審完把 `data/forest.json` 裡該棵樹的 `reviewed` 改成 `true`.",
         "",
         "每棵樹分三塊. 預設設定 (`FOREST_EMBED=scenario`) 下, 只有第一塊的文字會向量化; "
@@ -41,7 +42,6 @@ def main() -> None:
         "",
     ]
     for n, t in enumerate(forest.trees, start=1):
-        members = sorted(t.members, key=order.index)
         inside = tree_article_ids(t, articles, edges)
         penalties = sorted(inside - set(t.members), key=order.index)
         outside = sorted(
@@ -63,10 +63,22 @@ def main() -> None:
             "",
             "### 命中後才帶回給模型的內容",
             "",
-            "**條文**（完整全文）：",
+            "**條文**（完整全文，依下面的樹狀排列；縮排表示掛在上一層那一條下面）：",
             "",
         ]
-        lines += [f"- {'★ ' if m in t.root else ''}{articles[m].citation}：{first_sentence(articles[m].text)}" for m in members]
+        top, children = children_of(t, articles)
+
+        def outline(node: str, depth: int) -> None:
+            a = articles[node]
+            note = "（主要條文）" if node in t.root else ""
+            if depth:
+                note = f"（{relation_label(node, t, articles, edges)}）"
+            lines.append(f"{'  ' * depth}- {a.citation}{note}：{first_sentence(a.text)}")
+            for child in children.get(node, []):
+                outline(child, depth + 1)
+
+        for node in top:
+            outline(node, 0)
         lines += ["", "**自動附上的罰則**（只節錄相關的項款）：" + ("、".join(articles[p].citation for p in penalties) or "無")]
         lines += ["", "### 審閱線索（不進索引，也不給模型）", ""]
         lines += ["**引用到但不在樹裡**：" + ("、".join(articles[o].citation for o in outside) or "無"), ""]
