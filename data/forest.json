@@ -5,7 +5,7 @@
    "勞動基準法施行細則（2024-03-27 修正）"
   ],
   "method": "依條文間的明文引用與主題，把要一起讀的條文組成樹；罰則由程式依引用圖自動附加。",
-  "status": "初稿，待人工審閱。每棵樹審閱後把 reviewed 改為 true。"
+  "status": "33 棵樹已於 2026-12-04 經人工審閱。"
  },
  "trees": [
   {
@@ -34,7 +34,7 @@
     "細則4": "法3",
     "細則50": "法84"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -59,7 +59,7 @@
     "細則2": "法2",
     "細則10": "法2"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -79,7 +79,7 @@
     "法6"
    ],
    "parents": {},
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -98,7 +98,7 @@
     "法8"
    ],
    "parents": {},
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -126,7 +126,7 @@
     "細則6": "法9",
     "細則7": "法9"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -152,7 +152,7 @@
     "細則7-2": "法9-1",
     "細則7-3": "法9-1"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -170,7 +170,7 @@
     "法10-1"
    ],
    "parents": {},
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -188,7 +188,7 @@
     "法15-1"
    ],
    "parents": {},
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -223,7 +223,7 @@
     "法84-2": "法17",
     "細則9": "法17"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -248,7 +248,7 @@
     "法18": "法12",
     "細則9": "法12"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -279,7 +279,7 @@
     "法18": "法15",
     "細則9": "法14"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -303,7 +303,7 @@
     "法63-1"
    ],
    "parents": {},
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -344,7 +344,7 @@
     "細則14-1": "法23",
     "細則16": "法22"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -367,7 +367,7 @@
    "parents": {
     "法22": "法26"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -391,7 +391,7 @@
     "細則15": "法28",
     "細則50-4": "法28"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -428,7 +428,7 @@
     "細則20": "法30",
     "細則21": "法30"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -475,7 +475,7 @@
     "細則22-2": "法32-1",
     "細則24": "細則22-2"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -501,7 +501,7 @@
     "細則20": "法34",
     "細則22-1": "法34"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -537,7 +537,7 @@
     "細則22-1": "法36",
     "細則22-3": "法36"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -567,7 +567,7 @@
     "細則23-1": "法37",
     "細則24-3": "法37"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -608,7 +608,7 @@
     "細則24-2": "法38",
     "細則24-3": "法38"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -627,7 +627,7 @@
     "法43"
    ],
    "parents": {},
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -652,7 +652,7 @@
     "細則50-1": "法84-1",
     "細則50-2": "法84-1"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -680,7 +680,7 @@
    "parents": {
     "細則25": "法44"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -704,7 +704,7 @@
     "法30-1": "法49",
     "法84-1": "法49"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -732,7 +732,7 @@
     "法13": "法50",
     "細則26": "法50"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -773,7 +773,7 @@
     "細則29": "法55",
     "細則29-1": "法53"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -817,7 +817,7 @@
     "細則34": "法59",
     "細則34-1": "法59"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -848,7 +848,7 @@
     "細則35": "法64",
     "細則36": "法69"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -879,7 +879,7 @@
     "細則39": "法70",
     "細則40": "法70"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -918,7 +918,7 @@
     "細則46": "法74",
     "細則47": "細則46"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -947,7 +947,7 @@
     "法82"
    ],
    "parents": {},
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   },
   {
@@ -973,7 +973,7 @@
    "parents": {
     "細則1": "法85"
    },
-   "reviewed": false,
+   "reviewed": true,
    "notes": ""
   }
  ]

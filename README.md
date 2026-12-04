@@ -36,7 +36,7 @@ LangGraph agent
 - **罰則由程式附加，不靠人工分組。** 每棵樹被取回時，程式依引用圖找出提到這棵樹條文的罰則，而且只留相關的那幾款。
 - **兩部法規一起解析。** 施行細則裡「本法第三十八條」指母法，沒寫「本法」的條號指細則自己；別部法規的條號（例如勞工退休金條例第十一條）不建立引用。
 
-森林的初稿由 LLM 提出，再由人審閱；審閱狀態記在 `data/forest.json` 每棵樹的 `reviewed` 欄位，審閱用的清單在 [docs/forest_review.md](docs/forest_review.md)。`scripts/propose_forest.py` 是「請模型提出初稿」這一步的可重現版本，結果寫到另一個檔案，不會覆蓋審閱過的森林。
+森林的初稿由 LLM 提出，再由人審閱。目前的 33 棵樹已全部審閱過（2026-12-04）；審閱狀態記在 `data/forest.json` 每棵樹的 `reviewed` 欄位，審閱用的清單在 [docs/forest_review.md](docs/forest_review.md)。`scripts/propose_forest.py` 是「請模型提出初稿」這一步的可重現版本，結果寫到另一個檔案，不會覆蓋審閱過的森林。
 
 ## Agent
 
