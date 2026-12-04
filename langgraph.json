@@ -1,0 +1,8 @@
+{
+  "python_version": "3.11",
+  "dependencies": ["."],
+  "graphs": {
+    "law_agent": "./agent/implementation.py:compiled_agent"
+  },
+  "env": ".env"
+}

@@ -1,0 +1,13 @@
+# langgraph-gen 的圖定義. 重新產生 stub: uv run langgraph-gen agent/spec.yml -o agent/stub.py
+name: CustomAgent
+nodes:
+  - name: law_agent
+  - name: law_tools
+edges:
+  - from: __start__
+    to: law_agent
+  - from: law_tools
+    to: law_agent
+  - from: law_agent
+    condition: edge_law_tools
+    paths: [law_tools, __end__]
