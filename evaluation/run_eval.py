@@ -24,9 +24,11 @@ from rag.embeddings import embedding_id, get_embeddings
 from rag.forest import load_forest
 from rag.index import article_documents, build_store, forest_documents
 from rag.laws import load_laws
-from rag.retriever import LawRetriever
+from rag.retriever import LawRetriever, within_gap
 
 QUESTIONS_PATH = Path(__file__).resolve().parent / "questions.json"
+# 掃描「第二棵樹和第一棵的距離差超過多少就略過」的門檻 (cosine distance)
+GAPS = [0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.10, 0.15, 0.20]
 KIND_LABELS = {
     "single": "單一條文",
     "cross_article": "跨條文",
@@ -82,6 +84,57 @@ def evaluate(retriever: LawRetriever, k: int, questions: list[dict]) -> dict:
     }
 
 
+def sweep_gap(retriever: LawRetriever, questions: list[dict], gaps: list[float] = GAPS) -> dict:
+    """forest 取 2 棵樹時, 掃描略過第二棵樹的門檻: 每個門檻下的完整率, 平均字數, 以及只帶回一棵樹的題數.
+
+    每題只查一次, 記下兩棵樹各自的距離與內容, 再對每個門檻計算, 所以各門檻比的是同一批檢索結果.
+    """
+
+    per_question = []
+    for q in questions:
+        hits = retriever.search(q["question"], k=2)
+        per_question.append(
+            {
+                "id": q["id"],
+                "gold": set(q["gold"]),
+                "distances": [h.distance for h in hits],
+                "articles": [set(h.article_ids) for h in hits],
+                "chars": [len(h.text) for h in hits],
+                "trees": [h.id for h in hits],
+            }
+        )
+
+    rows = []
+    for gap in gaps:
+        complete = chars = single = 0
+        lost = []
+        for p in per_question:
+            keep = within_gap(p["distances"], gap)
+            seen = set().union(*p["articles"][:keep])
+            ok = p["gold"] <= seen
+            complete += ok
+            chars += sum(p["chars"][:keep])
+            single += keep == 1
+            if not ok and p["gold"] <= set().union(*p["articles"]):
+                lost.append(p["id"])  # 兩棵都帶回時是完整的, 略過第二棵才變得不完整
+        n = len(per_question)
+        rows.append({"gap": gap, "complete": complete / n, "chars": chars / n, "single_tree": single, "lost": lost})
+
+    detail = [
+        {"id": p["id"], "trees": p["trees"], "distances": [round(d, 4) for d in p["distances"]]} for p in per_question
+    ]
+    return {"rows": rows, "questions": detail}
+
+
+def sweep_to_markdown(sweep: dict, n: int) -> str:
+    lines = ["| 距離差門檻 | 完整率 | 平均字數 | 只帶回一棵樹的題數 | 因此變得不完整的題目 |", "|---|---|---|---|---|"]
+    for r in sweep["rows"]:
+        lines.append(
+            f"| {r['gap']:.2f} | {r['complete']:.0%} | {r['chars']:.0f} | {r['single_tree']}/{n} | {', '.join(r['lost']) or '無'} |"
+        )
+    return "\n".join(lines)
+
+
 def run(questions: list[dict] | None = None, embeddings=None) -> dict:
     """建立記憶體內的索引並跑完所有設定. 不會動到 data/chroma/."""
 
@@ -101,6 +154,7 @@ def run(questions: list[dict] | None = None, embeddings=None) -> dict:
     results = {}
     for name, mode, k, store in SETTINGS:
         results[name] = evaluate(LawRetriever(mode, stores[store], k), k, questions)
+    results["_gap_sweep"] = sweep_gap(LawRetriever("forest", stores["forest"], 2), questions)
     for store in stores.values():
         store.delete_collection()
     return results
@@ -127,8 +181,11 @@ def main() -> None:
 
     questions = load_questions()
     results = run(questions)
+    sweep = results.pop("_gap_sweep")
     print(f"embedding: {embedding_id()} | 題數: {len(questions)}\n")
     print(to_markdown(results, questions))
+    print("\nforest 取 2 棵樹, 第二棵樹和第一棵的距離差超過門檻就略過:\n")
+    print(sweep_to_markdown(sweep, len(questions)))
 
     if args.show_misses:
         for name in ("一條一段 k=5", "forest k=2"):
@@ -139,7 +196,7 @@ def main() -> None:
 
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
-        payload = {"embedding": embedding_id(), "questions": len(questions), "results": results}
+        payload = {"embedding": embedding_id(), "questions": len(questions), "results": results, "gap_sweep": sweep}
         args.json.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"\n已寫入 {args.json}")
 
