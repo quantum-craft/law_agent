@@ -61,7 +61,7 @@ def main() -> None:
                     print(f"  [{node} {elapsed:.1f} 秒]")
 
     print(f"\n{answer}\n")
-    print(f"(共 {time.perf_counter() - start:.1f} 秒)")
+    print(f"(共 {time.perf_counter() - start:.1f} 秒, 回答 {len(answer)} 字)")
 
 
 if __name__ == "__main__":
