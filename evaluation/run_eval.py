@@ -41,6 +41,7 @@ SETTINGS = [
     ("forest k=2", "forest", 2, "forest"),
     ("forest k=3", "forest", 3, "forest"),
     ("forest k=2, 不含典型問法", "forest", 2, "forest_no_questions"),
+    ("forest k=2, 情境加條文全文", "forest", 2, "forest_with_text"),
 ]
 
 
@@ -92,6 +93,9 @@ def run(questions: list[dict] | None = None, embeddings=None) -> dict:
         "forest": build_store(forest_documents(forest), embeddings, "eval_forest"),
         "forest_no_questions": build_store(
             forest_documents(forest, include_questions=False), embeddings, "eval_forest_no_questions"
+        ),
+        "forest_with_text": build_store(
+            forest_documents(forest, include_text=True), embeddings, "eval_forest_with_text"
         ),
     }
     results = {}

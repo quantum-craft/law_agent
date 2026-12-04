@@ -57,3 +57,15 @@ def test_eval_runs_end_to_end_with_the_offline_embedding():
         assert 0 <= r["complete"] <= r["hit"] <= 1 and len(r["rows"]) == len(questions)
     assert "完整率" in to_markdown(results, questions)
     assert json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))["questions"] == questions
+
+
+def test_forest_can_embed_statute_text_too(monkeypatch):
+    from rag.index import documents
+
+    scenario_only = {d.metadata["id"]: d.page_content for d in documents("forest")}
+    monkeypatch.setenv("FOREST_EMBED", "full")
+    full = {d.metadata["id"]: d.page_content for d in documents("forest")}
+
+    assert "雇主應發給工資" not in scenario_only["annual_leave"]
+    assert full["annual_leave"].startswith(scenario_only["annual_leave"])
+    assert "雇主應發給工資" in full["annual_leave"] and "（罰則）" in full["annual_leave"]
