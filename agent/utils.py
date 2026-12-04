@@ -57,9 +57,17 @@ def get_model(model_name: str):
     if not ollama_model:
         raise ValueError("LLM_PROVIDER=ollama 時, 環境變數 OLLAMA_MODEL 未設定或為空值")
 
+    # OLLAMA_REASONING: 不設定時用模型自己的預設; false 關掉思考模式 (回答較快), true 強制開啟.
+    reasoning = (os.getenv("OLLAMA_REASONING") or "").strip().lower()
+    if reasoning not in ("", "true", "false"):
+        raise ValueError(f"環境變數 OLLAMA_REASONING 的值 {reasoning!r} 不支援, 可用的值: true, false")
+
     return ChatOllama(
         model=ollama_model,
         base_url=os.getenv("OLLAMA_BASE_URL") or None,
         # Ollama 預設的 context 長度放不下系統提示加上查回來的整組條文
         num_ctx=int(os.getenv("OLLAMA_NUM_CTX") or 16384),
+        reasoning={"true": True, "false": False}.get(reasoning),
+        # 模型在兩次問答之間留在記憶體裡, 不必每次重新載入
+        keep_alive=os.getenv("OLLAMA_KEEP_ALIVE") or "30m",
     )
