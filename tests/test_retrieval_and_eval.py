@@ -91,10 +91,16 @@ def test_far_second_tree_is_dropped():
 
 
 def test_gap_can_be_set_or_switched_off_from_the_environment(monkeypatch):
-    from rag.retriever import DEFAULT_MAX_GAP, get_retrieval_max_gap
+    from rag.retriever import get_retrieval_max_gap
 
     monkeypatch.delenv("RETRIEVAL_MAX_GAP", raising=False)
-    assert get_retrieval_max_gap("forest") == DEFAULT_MAX_GAP["forest"]
+    assert get_retrieval_max_gap("forest") is None  # 測試用的 hash embedding 沒有量過門檻, 預設不篩選
+    monkeypatch.setenv("EMBEDDING_PROVIDER", "ollama")
+    monkeypatch.delenv("OLLAMA_EMBEDDING_MODEL", raising=False)
+    assert get_retrieval_max_gap("forest") == 0.05  # bge-m3 量過
+    assert get_retrieval_max_gap("articles") is None
+    monkeypatch.setenv("OLLAMA_EMBEDDING_MODEL", "some-other-model")
+    assert get_retrieval_max_gap("forest") is None
     monkeypatch.setenv("RETRIEVAL_MAX_GAP", "0.05")
     assert get_retrieval_max_gap("forest") == 0.05
     monkeypatch.setenv("RETRIEVAL_MAX_GAP", "off")

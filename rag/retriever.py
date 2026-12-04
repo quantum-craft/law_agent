@@ -6,6 +6,7 @@ from functools import lru_cache
 
 from langchain_chroma import Chroma
 
+from rag.embeddings import embedding_id
 from rag.forest import load_forest, tree_article_ids, tree_text
 from rag.index import MODES, ensure_store
 from rag.laws import load_laws
@@ -13,8 +14,10 @@ from rag.references import extract_edges
 
 DEFAULT_K = {"forest": 2, "articles": 5}
 # 第二棵樹和問題的距離比第一棵遠太多時, 它多半不相關, 帶回去只是讓模型多讀一千多字.
-# None 表示不篩選. forest 的門檻由 evaluation/run_eval.py 的掃描結果決定.
-DEFAULT_MAX_GAP: dict[str, float | None] = {"forest": None, "articles": None}
+# 門檻和 embedding 模型的距離分布有關, 所以只對量過的模型設預設值; 其他模型預設不篩選.
+# bge-m3: 評測的 50 題裡, 需要第二棵樹的 6 題距離差都在 0.018 以內, 其餘 44 題的中位數是 0.08.
+# 取 0.05, 約為前者的三倍, 留一些餘裕. 數字來源: evaluation/run_eval.py 的門檻掃描.
+DEFAULT_MAX_GAP: dict[tuple[str, str], float] = {("forest", "ollama:bge-m3"): 0.05}
 
 
 @dataclass(frozen=True)
@@ -43,7 +46,7 @@ def get_retrieval_max_gap(mode: str) -> float | None:
     value = (os.getenv("RETRIEVAL_MAX_GAP") or "").strip().lower()
     if value == "off":
         return None
-    return float(value) if value else DEFAULT_MAX_GAP[mode]
+    return float(value) if value else DEFAULT_MAX_GAP.get((mode, embedding_id()))
 
 
 def within_gap(distances: list[float], max_gap: float | None) -> int:

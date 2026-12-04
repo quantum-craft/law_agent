@@ -4951,5 +4951,650 @@
     }
    ]
   }
+ },
+ "gap_sweep": {
+  "rows": [
+   {
+    "gap": 0.0,
+    "complete": 0.88,
+    "chars": 1674.64,
+    "single_tree": 50,
+    "lost": [
+     "q09",
+     "q11",
+     "q13",
+     "q15",
+     "q18",
+     "q40"
+    ]
+   },
+   {
+    "gap": 0.01,
+    "complete": 0.92,
+    "chars": 1837.18,
+    "single_tree": 44,
+    "lost": [
+     "q09",
+     "q11",
+     "q13",
+     "q15"
+    ]
+   },
+   {
+    "gap": 0.02,
+    "complete": 1.0,
+    "chars": 2060.28,
+    "single_tree": 37,
+    "lost": []
+   },
+   {
+    "gap": 0.03,
+    "complete": 1.0,
+    "chars": 2113.18,
+    "single_tree": 35,
+    "lost": []
+   },
+   {
+    "gap": 0.04,
+    "complete": 1.0,
+    "chars": 2210.44,
+    "single_tree": 31,
+    "lost": []
+   },
+   {
+    "gap": 0.05,
+    "complete": 1.0,
+    "chars": 2264.82,
+    "single_tree": 29,
+    "lost": []
+   },
+   {
+    "gap": 0.06,
+    "complete": 1.0,
+    "chars": 2313.4,
+    "single_tree": 27,
+    "lost": []
+   },
+   {
+    "gap": 0.08,
+    "complete": 1.0,
+    "chars": 2438.7,
+    "single_tree": 22,
+    "lost": []
+   },
+   {
+    "gap": 0.1,
+    "complete": 1.0,
+    "chars": 2718.72,
+    "single_tree": 12,
+    "lost": []
+   },
+   {
+    "gap": 0.15,
+    "complete": 1.0,
+    "chars": 2868.88,
+    "single_tree": 6,
+    "lost": []
+   },
+   {
+    "gap": 0.2,
+    "complete": 1.0,
+    "chars": 2967.64,
+    "single_tree": 1,
+    "lost": []
+   }
+  ],
+  "questions": [
+   {
+    "id": "q01",
+    "trees": [
+     "annual_leave",
+     "weekly_rest"
+    ],
+    "distances": [
+     0.301,
+     0.3845
+    ]
+   },
+   {
+    "id": "q02",
+    "trees": [
+     "annual_leave",
+     "weekly_rest"
+    ],
+    "distances": [
+     0.3041,
+     0.4142
+    ]
+   },
+   {
+    "id": "q03",
+    "trees": [
+     "annual_leave",
+     "weekly_rest"
+    ],
+    "distances": [
+     0.3855,
+     0.4092
+    ]
+   },
+   {
+    "id": "q04",
+    "trees": [
+     "overtime",
+     "weekly_rest"
+    ],
+    "distances": [
+     0.3294,
+     0.4222
+    ]
+   },
+   {
+    "id": "q05",
+    "trees": [
+     "overtime",
+     "working_hours"
+    ],
+    "distances": [
+     0.3637,
+     0.3947
+    ]
+   },
+   {
+    "id": "q06",
+    "trees": [
+     "weekly_rest",
+     "working_hours"
+    ],
+    "distances": [
+     0.3593,
+     0.3749
+    ]
+   },
+   {
+    "id": "q07",
+    "trees": [
+     "overtime",
+     "annual_leave"
+    ],
+    "distances": [
+     0.3072,
+     0.3705
+    ]
+   },
+   {
+    "id": "q08",
+    "trees": [
+     "overtime",
+     "dispatch"
+    ],
+    "distances": [
+     0.4331,
+     0.4337
+    ]
+   },
+   {
+    "id": "q09",
+    "trees": [
+     "working_hours",
+     "weekly_rest"
+    ],
+    "distances": [
+     0.3178,
+     0.3351
+    ]
+   },
+   {
+    "id": "q10",
+    "trees": [
+     "working_hours",
+     "employer_records"
+    ],
+    "distances": [
+     0.4421,
+     0.453
+    ]
+   },
+   {
+    "id": "q11",
+    "trees": [
+     "shift_rest",
+     "weekly_rest"
+    ],
+    "distances": [
+     0.4208,
+     0.434
+    ]
+   },
+   {
+    "id": "q12",
+    "trees": [
+     "shift_rest",
+     "female_night_work"
+    ],
+    "distances": [
+     0.3768,
+     0.4509
+    ]
+   },
+   {
+    "id": "q13",
+    "trees": [
+     "weekly_rest",
+     "holidays"
+    ],
+    "distances": [
+     0.378,
+     0.3885
+    ]
+   },
+   {
+    "id": "q14",
+    "trees": [
+     "holidays",
+     "annual_leave"
+    ],
+    "distances": [
+     0.3372,
+     0.4233
+    ]
+   },
+   {
+    "id": "q15",
+    "trees": [
+     "occupational_accident",
+     "weekly_rest"
+    ],
+    "distances": [
+     0.4108,
+     0.4266
+    ]
+   },
+   {
+    "id": "q16",
+    "trees": [
+     "layoff",
+     "resignation"
+    ],
+    "distances": [
+     0.4141,
+     0.4169
+    ]
+   },
+   {
+    "id": "q17",
+    "trees": [
+     "layoff",
+     "resignation"
+    ],
+    "distances": [
+     0.357,
+     0.3951
+    ]
+   },
+   {
+    "id": "q18",
+    "trees": [
+     "weekly_rest",
+     "layoff"
+    ],
+    "distances": [
+     0.348,
+     0.3504
+    ]
+   },
+   {
+    "id": "q19",
+    "trees": [
+     "dismissal",
+     "resignation"
+    ],
+    "distances": [
+     0.2748,
+     0.3383
+    ]
+   },
+   {
+    "id": "q20",
+    "trees": [
+     "resignation",
+     "dismissal"
+    ],
+    "distances": [
+     0.2704,
+     0.3121
+    ]
+   },
+   {
+    "id": "q21",
+    "trees": [
+     "resignation",
+     "dismissal"
+    ],
+    "distances": [
+     0.337,
+     0.3945
+    ]
+   },
+   {
+    "id": "q22",
+    "trees": [
+     "resignation",
+     "dismissal"
+    ],
+    "distances": [
+     0.3739,
+     0.3789
+    ]
+   },
+   {
+    "id": "q23",
+    "trees": [
+     "non_compete",
+     "minimum_service"
+    ],
+    "distances": [
+     0.3567,
+     0.4296
+    ]
+   },
+   {
+    "id": "q24",
+    "trees": [
+     "transfer",
+     "resignation"
+    ],
+    "distances": [
+     0.4106,
+     0.5302
+    ]
+   },
+   {
+    "id": "q25",
+    "trees": [
+     "minimum_service",
+     "non_compete"
+    ],
+    "distances": [
+     0.3807,
+     0.4453
+    ]
+   },
+   {
+    "id": "q26",
+    "trees": [
+     "dispatch",
+     "resignation"
+    ],
+    "distances": [
+     0.2759,
+     0.3626
+    ]
+   },
+   {
+    "id": "q27",
+    "trees": [
+     "wage_deduction",
+     "minimum_service"
+    ],
+    "distances": [
+     0.3343,
+     0.4145
+    ]
+   },
+   {
+    "id": "q28",
+    "trees": [
+     "wage_payment",
+     "work_rules"
+    ],
+    "distances": [
+     0.4224,
+     0.4376
+    ]
+   },
+   {
+    "id": "q29",
+    "trees": [
+     "wage_payment",
+     "working_hours"
+    ],
+    "distances": [
+     0.3766,
+     0.4186
+    ]
+   },
+   {
+    "id": "q30",
+    "trees": [
+     "definitions",
+     "wage_payment"
+    ],
+    "distances": [
+     0.2712,
+     0.4537
+    ]
+   },
+   {
+    "id": "q31",
+    "trees": [
+     "wage_arrears",
+     "wage_deduction"
+    ],
+    "distances": [
+     0.2585,
+     0.4091
+    ]
+   },
+   {
+    "id": "q32",
+    "trees": [
+     "maternity",
+     "leave"
+    ],
+    "distances": [
+     0.3068,
+     0.3955
+    ]
+   },
+   {
+    "id": "q33",
+    "trees": [
+     "layoff",
+     "maternity"
+    ],
+    "distances": [
+     0.3256,
+     0.3487
+    ]
+   },
+   {
+    "id": "q34",
+    "trees": [
+     "maternity",
+     "transfer"
+    ],
+    "distances": [
+     0.424,
+     0.4261
+    ]
+   },
+   {
+    "id": "q35",
+    "trees": [
+     "minors",
+     "apprentice"
+    ],
+    "distances": [
+     0.4616,
+     0.5001
+    ]
+   },
+   {
+    "id": "q36",
+    "trees": [
+     "female_night_work",
+     "work_rules"
+    ],
+    "distances": [
+     0.2996,
+     0.4836
+    ]
+   },
+   {
+    "id": "q37",
+    "trees": [
+     "occupational_accident",
+     "wage_arrears"
+    ],
+    "distances": [
+     0.2951,
+     0.383
+    ]
+   },
+   {
+    "id": "q38",
+    "trees": [
+     "occupational_accident",
+     "wage_arrears"
+    ],
+    "distances": [
+     0.2479,
+     0.4089
+    ]
+   },
+   {
+    "id": "q39",
+    "trees": [
+     "occupational_accident",
+     "misc"
+    ],
+    "distances": [
+     0.2799,
+     0.382
+    ]
+   },
+   {
+    "id": "q40",
+    "trees": [
+     "misc",
+     "occupational_accident"
+    ],
+    "distances": [
+     0.4167,
+     0.4197
+    ]
+   },
+   {
+    "id": "q41",
+    "trees": [
+     "occupational_accident",
+     "dispatch"
+    ],
+    "distances": [
+     0.3805,
+     0.4313
+    ]
+   },
+   {
+    "id": "q42",
+    "trees": [
+     "retirement",
+     "minimum_service"
+    ],
+    "distances": [
+     0.4119,
+     0.4937
+    ]
+   },
+   {
+    "id": "q43",
+    "trees": [
+     "retirement",
+     "annual_leave"
+    ],
+    "distances": [
+     0.3336,
+     0.4703
+    ]
+   },
+   {
+    "id": "q44",
+    "trees": [
+     "retirement",
+     "minimum_service"
+    ],
+    "distances": [
+     0.3405,
+     0.438
+    ]
+   },
+   {
+    "id": "q45",
+    "trees": [
+     "work_rules",
+     "responsibility_system"
+    ],
+    "distances": [
+     0.3033,
+     0.431
+    ]
+   },
+   {
+    "id": "q46",
+    "trees": [
+     "inspection_complaint",
+     "forced_labor"
+    ],
+    "distances": [
+     0.3912,
+     0.4301
+    ]
+   },
+   {
+    "id": "q47",
+    "trees": [
+     "responsibility_system",
+     "overtime"
+    ],
+    "distances": [
+     0.3478,
+     0.4305
+    ]
+   },
+   {
+    "id": "q48",
+    "trees": [
+     "forced_labor",
+     "wage_deduction"
+    ],
+    "distances": [
+     0.2572,
+     0.4479
+    ]
+   },
+   {
+    "id": "q49",
+    "trees": [
+     "contract_types",
+     "minimum_service"
+    ],
+    "distances": [
+     0.3199,
+     0.4375
+    ]
+   },
+   {
+    "id": "q50",
+    "trees": [
+     "apprentice",
+     "minimum_service"
+    ],
+    "distances": [
+     0.2129,
+     0.4906
+    ]
+   }
+  ]
  }
 }
